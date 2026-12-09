@@ -1,0 +1,15 @@
+{"instruction": "How do I reset my password?", "output": "Go to Settings > Security, click 'Reset password', and follow the link we email you. The link expires in 30 minutes."}
+{"instruction": "How can I change my email address?", "output": "Open Settings > Profile, edit the email field, and confirm the change using the verification code we send to your new address."}
+{"instruction": "Where can I download my invoices?", "output": "Invoices are under Billing > History. Click the download icon next to any month to get a PDF copy."}
+{"instruction": "How do I cancel my subscription?", "output": "Go to Billing > Plan and choose 'Cancel plan'. You keep access until the end of the current billing period."}
+{"instruction": "Do you offer refunds?", "output": "Yes. We refund any payment within 14 days of purchase. Contact support from the Help menu with your order number."}
+{"instruction": "How do I enable two-factor authentication?", "output": "Open Settings > Security > Two-factor authentication, scan the QR code with an authenticator app, and enter the 6-digit code to finish."}
+{"instruction": "Can I invite teammates?", "input": "I'm on the Team plan.", "output": "Yes. On the Team plan go to Settings > Members, click 'Invite', and enter their email addresses. Each seat is billed monthly."}
+{"instruction": "What payment methods do you accept?", "output": "We accept Visa, Mastercard, American Express, UPI and bank transfer for annual plans."}
+{"instruction": "My account is locked. What should I do?", "output": "Accounts lock after five failed logins. Wait 15 minutes or use 'Forgot password' to unlock it immediately."}
+{"instruction": "How do I export my data?", "output": "Go to Settings > Data > Export. We prepare a ZIP archive and email you a download link within a few minutes."}
+{"instruction": "Is there a mobile app?", "output": "Yes, our app is available for iOS and Android. Search for the product name in your app store and sign in with your existing account."}
+{"instruction": "How do I delete my account?", "output": "Open Settings > Data > Delete account. This permanently removes your data after a 7-day grace period in which you can still cancel."}
+{"instruction": "Why was I charged twice?", "input": "Two identical charges appeared today.", "output": "A duplicate charge is usually a temporary authorization that disappears in 3-5 days. If both stay, send us the order numbers and we will refund one right away."}
+{"instruction": "How do I contact support?", "output": "Use the Help menu in the app to start a chat, or email support@example.com. We reply within one business day."}
+{"instruction": "Can I switch from monthly to annual billing?", "output": "Yes. Go to Billing > Plan and choose 'Switch to annual'. We credit the unused part of your month toward the annual price."}

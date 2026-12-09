@@ -1,0 +1,8 @@
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+requests==2.32.3
+transformers==4.46.3
+peft==0.13.2
+accelerate==1.1.1
+numpy<2.0
+# torch is installed separately in the Dockerfile (CPU wheel by default; see README for GPU)

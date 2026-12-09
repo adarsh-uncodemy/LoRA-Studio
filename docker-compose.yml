@@ -1,0 +1,51 @@
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  trainer:
+    build: ./trainer
+    restart: unless-stopped
+    environment:
+      TRAINER_SECRET: ${TRAINER_SECRET:?set TRAINER_SECRET in .env}
+    volumes:
+      - adapters:/data/adapters
+      - hf_cache:/models
+    # Not published: only the backend can reach it on the internal network.
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      MONGO_URI: mongodb://mongo:27017/lora_studio
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
+      TRAINER_SECRET: ${TRAINER_SECRET:?set TRAINER_SECRET in .env}
+      TRAINER_URL: http://trainer:8000
+      BACKEND_INTERNAL_URL: http://backend:5000
+      CLIENT_ORIGIN: ${CLIENT_ORIGIN:-*}
+      ALLOWED_MODELS: ${ALLOWED_MODELS:-HuggingFaceTB/SmolLM2-135M-Instruct,HuggingFaceTB/SmolLM2-360M-Instruct,Qwen/Qwen2.5-0.5B-Instruct}
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "${WEB_PORT:-8080}:80"
+
+volumes:
+  mongo_data:
+  adapters:
+  hf_cache:
